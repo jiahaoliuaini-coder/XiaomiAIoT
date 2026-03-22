@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="A premium simulator for the Xiaomi AIoT Ecosystem (Human x Car x Home)">
+    <title>HyperOS AIoT Simulator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="background-orbs">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <div class="app-container">
+        
+        <!-- Left Sidebar: Automations & Scenes -->
+        <aside class="sidebar left-sidebar glass-panel">
+            <header class="sidebar-header">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg" alt="Xiaomi Logo" class="brand-logo">
+                <h2>Centro HyperOS</h2>
+            </header>
+            
+            <section class="info-section">
+                <div class="info-icon"><i class="fa-solid fa-circle-info"></i></div>
+                <p class="system-description">
+                    Simulador del ecosistema <strong>Human x Car x Home</strong>. HyperOS conecta de forma fluida dispositivos personales, vehículos inteligentes y electrodomésticos. Ajusta los controles o activa escenas globales para visualizar el flujo de datos y la conectividad en tiempo real.
+                </p>
+            </section>
+
+            <section class="control-section">
+                <h3>Escenas Globales</h3>
+                <div class="scene-buttons">
+                    <button class="scene-btn" id="scene-home" onclick="triggerScene('home')">
+                        <i class="fa-solid fa-house-chimney"></i>
+                        <span>Llegar a Casa</span>
+                    </button>
+                    <button class="scene-btn" id="scene-away" onclick="triggerScene('away')">
+                        <i class="fa-solid fa-person-walking-arrow-right"></i>
+                        <span>Salir de Casa</span>
+                    </button>
+                    <button class="scene-btn" id="scene-sleep" onclick="triggerScene('sleep')">
+                        <i class="fa-solid fa-moon"></i>
+                        <span>Modo Dormir</span>
+                    </button>
+                    <button class="scene-btn" id="scene-cinema" onclick="triggerScene('cinema')">
+                        <i class="fa-solid fa-film"></i>
+                        <span>Modo Cine</span>
+                    </button>
+                    <button class="scene-btn" id="scene-focus" onclick="triggerScene('focus')">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span>Concentración</span>
+                    </button>
+                    <button class="scene-btn" id="scene-routine" onclick="triggerRoutine('daily')">
+                        <i class="fa-solid fa-clock-rotate-left"></i>
+                        <span>Rutina Diaria (Auto)</span>
+                    </button>
+                    <button class="scene-btn" id="scene-custom" onclick="openRoutineBuilder()">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Rutina Personalizada</span>
+                    </button>
+                </div>
+            </section>
+
+            <section class="control-section">
+                <h3>Métricas del Sistema</h3>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-network-wired"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Conexiones Activas</span>
+                        <span class="metric-value" id="active-connections-count">0</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Consumo de Energía</span>
+                        <span class="metric-value"><span id="power-draw">0</span> W</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon"><i class="fa-solid fa-wifi"></i></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Tráfico de Datos</span>
+                        <span class="metric-value"><span id="data-traffic">0</span> Kbps</span>
+                    </div>
+                </div>
+
+                <div class="network-legend">
+                    <h4><i class="fa-solid fa-diagram-project"></i> Protocolos de Red</h4>
+                    <p class="legend-desc">Cómo los dispositivos envían datos al Hub HyperOS</p>
+                    <div class="legend-item">
+                        <div class="legend-dot proto-wifi-bg"></div>
+                        <span><strong>Wi-Fi</strong> — Rápido, gran ancho de banda (Multimedia y Hogar)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot proto-bluetooth-bg"></div>
+                        <span><strong>Bluetooth</strong> — Bajo consumo (Wearables y Audio)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot proto-zigbee-bg"></div>
+                        <span><strong>Zigbee</strong> — Red de malla (Sensores y Motores)</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-dot proto-5g-bg"></div>
+                        <span><strong>Celular 5G</strong> — Telemetría instantánea (Vehículos)</span>
+                    </div>
+                </div>
+            </section>
+
+            <section class="control-section activity-feed-section">
+                <h3>Registro de Actividad</h3>
+                <div class="activity-log" id="activity-log">
+                    <!-- Logs go here -->
+                </div>
+            </section>
+        </aside>
+
+        <!-- Main Workspace: Device Graph Simulation -->
+        <main class="main-workspace">
+            
+            <!-- Routine Status Banner -->
+            <div class="routine-banner" id="routine-banner">
+                <div class="routine-banner-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="routine-banner-text">
+                    <span class="routine-label">Estado Actual</span>
+                    <strong class="routine-situation" id="routine-situation-text">Inactivo</strong>
+                </div>
+            </div>
+
+            <div class="ecosystem-view" id="ecosystem-canvas">
+                <!-- SVG lines will be injected here by JS -->
+                <svg id="connection-lines" width="100%" height="100%"></svg>
+                
+                <!-- Center Node (Hub) -->
+                <div class="device-node hub-node" id="node-hub" style="left: 50%; top: 50%;">
+                    <div class="node-pulse"></div>
+                    <div class="node-icon"><img src="https://upload.wikimedia.org/wikipedia/commons/2/29/Xiaomi_logo.svg" alt="Xiaomi App" style="width:36px; height:36px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));"></div>
+                    <div class="node-label">App Xiaomi Home</div>
+                    <div class="node-status active">Orquestador</div>
+                </div>
+
+                <!-- Generated device nodes will go here -->
+            </div>
+        </main>
+
+        <!-- Right Sidebar: Device Details -->
+        <aside class="sidebar right-sidebar glass-panel">
+            <header class="sidebar-header">
+                <h2>Detalles del Dispositivo</h2>
+            </header>
+            
+            <div class="device-list" id="device-list-container">
+                <!-- Dynamically populated device cards -->
+            </div>
+        </aside>
+
+    </div>
+
+    <!-- Routine Builder Modal -->
+    <div class="modal-overlay" id="routine-modal">
+        <div class="modal-content glass-panel">
+            <header class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 
+                    <h2>Creador de Rutinas Personalizadas</h2>
+                </div>
+                <button class="close-btn" onclick="closeRoutineBuilder()"><i class="fa-solid fa-xmark"></i></button>
+            </header>
+            
+            <div class="modal-body" id="custom-steps-container">
+                <!-- Steps generated by JS -->
+            </div>
+            
+            <button class="add-step-btn" onclick="addCustomStep()">
+                <i class="fa-solid fa-plus"></i> Añadir Fase
+            </button>
+            
+            <footer class="modal-footer">
+                <button class="modal-btn secondary" onclick="closeRoutineBuilder()">Cancelar</button>
+                <button class="modal-btn primary" onclick="runCustomRoutine()">
+                    <i class="fa-solid fa-play"></i> Ejecutar Rutina
+                </button>
+            </footer>
+        </div>
+    </div>
+
+    <!-- Xiao AI Virtual Assistant -->
+    <div class="xiaoai-widget" id="xiaoai-widget" onclick="toggleXiaoai()">
+        <div class="xiaoai-pulse"></div>
+        <div class="xiao-ai-logo main-logo"></div>
+    </div>
+
+    <!-- Xiao AI Chat Panel -->
+    <div class="xiaoai-panel glass-panel" id="xiaoai-panel">
+        <header class="xiaoai-header">
+            <div class="xiaoai-title">
+                <div class="xiao-ai-logo header-logo"></div>
+                <div>
+                    <h3>Xiao AI</h3>
+                    <span>Asistente de Inteligencia Artificial</span>
+                </div>
+            </div>
+            <button class="close-btn" onclick="toggleXiaoai()"><i class="fa-solid fa-xmark"></i></button>
+        </header>
+        
+        <div class="xiaoai-chat" id="xiaoai-chat">
+            <div class="xiaoai-message bot">
+                <div class="msg-bubble">¡Hola! Soy Xiao AI. Estoy conectada a tu ecosistema HyperOS. ¿En qué puedo ayudarte hoy?</div>
+            </div>
+        </div>
+        
+        <div class="xiaoai-input-area">
+            <input type="text" id="xiaoai-input" class="premium-input" placeholder="Ej: Enciende las luces, Modo cine..." onkeypress="handleXiaoaiInput(event)">
+            <button class="xiaoai-send-btn" onclick="sendXiaoaiMessage()">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
